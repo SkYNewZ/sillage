@@ -1,0 +1,13 @@
+.cache/
+.taste-skill/
+.impeccable/
+shots/
+
+profile.json
+.env*
+.DS_Store
+published/
+requests/
+
+.sillage-private/
+node_modules/

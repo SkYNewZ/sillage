@@ -1,0 +1,8 @@
+{
+  "name": "sillage",
+  "description": "Tableau de bord local des projets, pull requests et intégrations continues",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {"node": ">=26"}
+}

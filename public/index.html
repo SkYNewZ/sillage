@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sillage · Mes projets</title>
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/font.css" />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <a href="#content" class="skip">Aller aux projets</a>
+    <div class="mobile">
+      <button data-act="menu" aria-label="Menu" id="burger"></button><b>Sillage</b
+      ><button data-act="search" aria-label="Rechercher" id="magnify"></button>
+    </div>
+    <aside id="rail"></aside>
+    <button id="veil" aria-label="Fermer le menu" data-act="closeMenu"></button>
+    <main id="content" tabindex="-1">
+      <header>
+        <div>
+          <h1>Vue d’ensemble</h1>
+          <p id="date"></p>
+        </div>
+        <div id="sea" aria-hidden="true"></div>
+      </header>
+      <div id="message" role="status"></div>
+      <div id="screen"><p role="status">Lecture des projets…</p></div>
+    </main>
+    <dialog id="finder" aria-label="Recherche globale">
+      <div class="field">
+        <input
+          type="search"
+          autocomplete="off"
+          id="query"
+          placeholder="Projet, technologie, dossier…"
+          aria-label="Rechercher un projet"
+          role="combobox"
+          aria-controls="matches"
+          aria-expanded="true"
+        /><button data-act="close">Annuler</button>
+      </div>
+      <small id="found" role="status"></small>
+      <div id="matches" role="listbox" aria-label="Résultats"></div>
+    </dialog>
+    <dialog id="detail" aria-labelledby="detailTitle"></dialog>
+  </body>
+</html>

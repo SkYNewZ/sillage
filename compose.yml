@@ -1,0 +1,24 @@
+name: sillage
+services:
+  web:
+    image: sillage:local
+    build: .
+    container_name: sillage
+    restart: unless-stopped
+    user: "${SILLAGE_UID:-501}:${SILLAGE_GID:-20}"
+    read_only: true
+    init: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    ports: ["127.0.0.1:4783:4783"]
+    labels:
+      dev.orbstack.domains: sillage.orb.local@4783
+    volumes:
+      - "${HOME}/Library/Application Support/Sillage/published:/app/published:ro"
+      - "${HOME}/Library/Application Support/Sillage/requests:/app/requests:rw"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4783/').then(r=>process.exit(r.ok?0:1))"]
+      interval: 30s
+      start_period: 8s
+      start_interval: 2s
+      timeout: 5s
